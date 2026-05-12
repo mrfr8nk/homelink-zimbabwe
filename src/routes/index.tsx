@@ -448,7 +448,7 @@ function Field({ icon: Icon, label, value }: { icon: any; label: string; value: 
   );
 }
 
-function SectionHeader({ eyebrow, title, sub, cta }: { eyebrow: string; title: string; sub?: string; cta?: string }) {
+function SectionHeader({ eyebrow, title, sub, cta, ctaTo }: { eyebrow: string; title: string; sub?: string; cta?: string; ctaTo?: string }) {
   return (
     <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
       <div className="max-w-2xl space-y-3">
@@ -456,7 +456,11 @@ function SectionHeader({ eyebrow, title, sub, cta }: { eyebrow: string; title: s
         <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">{title}</h2>
         {sub && <p className="text-muted-foreground">{sub}</p>}
       </div>
-      {cta && <button className="text-sm font-semibold text-foreground hover:text-accent transition inline-flex items-center gap-2">{cta} <ArrowRight className="size-4" /></button>}
+      {cta && (
+        <Link to={(ctaTo ?? "/search") as any} className="text-sm font-semibold text-foreground hover:text-accent transition inline-flex items-center gap-2">
+          {cta} <ArrowRight className="size-4" />
+        </Link>
+      )}
     </div>
   );
 }
