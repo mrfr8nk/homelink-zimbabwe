@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
+import { Reveal } from "@/components/site/Reveal";
 import {
   Search, MapPin, ShieldCheck, Sparkles, Star, Sun, Droplets, Wifi,
   ArrowRight, Camera, MessagesSquare, CreditCard, ChevronDown, Building2,
@@ -158,11 +159,11 @@ function Index() {
       {/* STATS */}
       <section className="px-6 -mt-6">
         <div className="max-w-7xl mx-auto glass rounded-3xl px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-8">
-          {STATS.map((s) => (
-            <div key={s.l}>
+          {STATS.map((s, i) => (
+            <Reveal key={s.l} variant="up" delay={i * 80}>
               <div className="font-display text-3xl md:text-4xl font-bold text-gradient">{s.v}</div>
               <div className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground mt-1">{s.l}</div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -177,7 +178,11 @@ function Index() {
             cta="View all listings"
           />
           <div className="grid md:grid-cols-3 gap-6">
-            {LISTINGS.map((l) => <ListingCard key={l.title} {...l} />)}
+            {LISTINGS.map((l, i) => (
+              <Reveal key={l.title} variant="up" delay={i * 120} duration={900}>
+                <ListingCard {...l} />
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -187,18 +192,20 @@ function Index() {
         <div className="max-w-7xl mx-auto">
           <SectionHeader eyebrow="Trending" title="Explore Zim cities" sub="Live availability across the country." />
           <div className="grid md:grid-cols-3 gap-5">
-            {CITIES.map((c) => (
-              <a key={c.name} href="#" className="group relative aspect-[4/5] rounded-3xl overflow-hidden glass">
-                <img src={c.img} alt={c.name} loading="lazy" width={1024} height={1024} className="absolute inset-0 size-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="text-[11px] font-mono uppercase tracking-widest text-accent">{c.count} listings</p>
-                  <h3 className="font-display text-3xl font-bold mt-1">{c.name}</h3>
-                </div>
-                <div className="absolute top-4 right-4 size-10 rounded-full glass grid place-items-center group-hover:bg-primary group-hover:text-primary-foreground transition">
-                  <ArrowRight className="size-4" />
-                </div>
-              </a>
+            {CITIES.map((c, i) => (
+              <Reveal key={c.name} variant="zoom" delay={i * 140}>
+                <a href="#" className="group relative aspect-[4/5] rounded-3xl overflow-hidden glass block">
+                  <img src={c.img} alt={c.name} loading="lazy" width={1024} height={1024} className="absolute inset-0 size-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-[1200ms]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-6">
+                    <p className="text-[11px] font-mono uppercase tracking-widest text-accent">{c.count} listings</p>
+                    <h3 className="font-display text-3xl font-bold mt-1">{c.name}</h3>
+                  </div>
+                  <div className="absolute top-4 right-4 size-10 rounded-full glass grid place-items-center group-hover:bg-primary group-hover:text-primary-foreground transition">
+                    <ArrowRight className="size-4" />
+                  </div>
+                </a>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -209,14 +216,16 @@ function Index() {
         <div className="max-w-7xl mx-auto">
           <SectionHeader eyebrow="Why HomeLink" title="A rental experience that actually respects you." sub="No scams. No vague listings. No chasing receipts." />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {FEATURES.map((f) => (
-              <div key={f.title} className="glass rounded-3xl p-6 hover:bg-card/60 transition group">
-                <div className="size-11 rounded-2xl bg-primary/15 border border-primary/20 grid place-items-center mb-5 group-hover:scale-110 transition">
-                  <f.icon className="size-5 text-primary" />
+            {FEATURES.map((f, i) => (
+              <Reveal key={f.title} variant="up" delay={i * 90}>
+                <div className="glass rounded-3xl p-6 hover:bg-card/60 hover:-translate-y-1 transition-all duration-500 group h-full">
+                  <div className="size-11 rounded-2xl bg-primary/15 border border-primary/20 grid place-items-center mb-5 group-hover:scale-110 group-hover:rotate-6 transition">
+                    <f.icon className="size-5 text-primary" />
+                  </div>
+                  <h4 className="font-display font-semibold text-lg">{f.title}</h4>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{f.desc}</p>
                 </div>
-                <h4 className="font-display font-semibold text-lg">{f.title}</h4>
-                <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{f.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
