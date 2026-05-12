@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Reveal } from "@/components/site/Reveal";
+import { SlideIn } from "@/components/site/SlideIn";
+import { TrustedBy } from "@/components/site/TrustedBy";
 import {
   Search, MapPin, ShieldCheck, Sparkles, Star, Sun, Droplets, Wifi,
   ArrowRight, Camera, MessagesSquare, CreditCard, ChevronDown, Building2,
@@ -168,6 +170,9 @@ function Index() {
         </div>
       </section>
 
+      {/* TRUSTED BY */}
+      <TrustedBy />
+
       {/* FEATURED LISTINGS */}
       <section id="listings" className="px-6 py-28">
         <div className="max-w-7xl mx-auto">
@@ -179,9 +184,9 @@ function Index() {
           />
           <div className="grid md:grid-cols-3 gap-6">
             {LISTINGS.map((l, i) => (
-              <Reveal key={l.title} variant="up" delay={i * 120} duration={900}>
+              <SlideIn key={l.title} from={i % 2 === 0 ? "left" : "right"} delay={i * 140} duration={1100}>
                 <ListingCard {...l} />
-              </Reveal>
+              </SlideIn>
             ))}
           </div>
         </div>
@@ -193,7 +198,7 @@ function Index() {
           <SectionHeader eyebrow="Trending" title="Explore Zim cities" sub="Live availability across the country." />
           <div className="grid md:grid-cols-3 gap-5">
             {CITIES.map((c, i) => (
-              <Reveal key={c.name} variant="zoom" delay={i * 140}>
+              <SlideIn key={c.name} from="left" delay={i * 160} duration={1200}>
                 <a href="#" className="group relative aspect-[4/5] rounded-3xl overflow-hidden glass block">
                   <img src={c.img} alt={c.name} loading="lazy" width={1024} height={1024} className="absolute inset-0 size-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-[1200ms]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
@@ -205,7 +210,7 @@ function Index() {
                     <ArrowRight className="size-4" />
                   </div>
                 </a>
-              </Reveal>
+              </SlideIn>
             ))}
           </div>
         </div>
@@ -217,7 +222,7 @@ function Index() {
           <SectionHeader eyebrow="Why HomeLink" title="A rental experience that actually respects you." sub="No scams. No vague listings. No chasing receipts." />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {FEATURES.map((f, i) => (
-              <Reveal key={f.title} variant="up" delay={i * 90}>
+              <SlideIn key={f.title} from={i % 2 === 0 ? "left" : "right"} delay={i * 110} duration={1000}>
                 <div className="glass rounded-3xl p-6 hover:bg-card/60 hover:-translate-y-1 transition-all duration-500 group h-full">
                   <div className="size-11 rounded-2xl bg-primary/15 border border-primary/20 grid place-items-center mb-5 group-hover:scale-110 group-hover:rotate-6 transition">
                     <f.icon className="size-5 text-primary" />
@@ -225,7 +230,7 @@ function Index() {
                   <h4 className="font-display font-semibold text-lg">{f.title}</h4>
                   <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{f.desc}</p>
                 </div>
-              </Reveal>
+              </SlideIn>
             ))}
           </div>
         </div>
