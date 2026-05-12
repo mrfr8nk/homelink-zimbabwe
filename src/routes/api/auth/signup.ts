@@ -98,7 +98,7 @@ export const Route = createFileRoute("/api/auth/signup")({
               "X-Connection-Api-Key": RESEND_API_KEY,
             },
             body: JSON.stringify({
-              from: "Zim HomeLink <onboarding@resend.dev>",
+              from: "Zim HomeLink <noreply@noreply.synapex.co.zw>",
               to: [email],
               subject: "Verify your Zim HomeLink account 🔐",
               html,
