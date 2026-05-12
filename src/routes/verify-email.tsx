@@ -13,7 +13,7 @@ export const Route = createFileRoute("/verify-email")({
 });
 
 function VerifyPage() {
-  const { token_hash, type, next } = useSearch({ from: "/auth/verify" });
+  const { token_hash, type, next } = useSearch({ from: "/verify-email" });
   const navigate = useNavigate();
   const [status, setStatus] = useState<"loading" | "ok" | "error">("loading");
   const [msg, setMsg] = useState("");
