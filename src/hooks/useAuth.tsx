@@ -10,6 +10,7 @@ interface AuthCtx {
   roles: AppRole[];
   loading: boolean;
   isLandlord: boolean;
+  isAdmin: boolean;
   signOut: () => Promise<void>;
   refreshRoles: () => Promise<void>;
 }
@@ -61,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         roles,
         loading,
         isLandlord: roles.includes("landlord") || roles.includes("admin"),
+        isAdmin: roles.includes("admin"),
         signOut,
         refreshRoles,
       }}

@@ -20,6 +20,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { formatUSD, publicImageUrl } from "@/lib/property-utils";
+import { PropertyMap } from "@/components/property/PropertyMap";
 import {
   MapPin,
   BedDouble,
@@ -209,6 +210,23 @@ function PropertyDetail() {
                     </Badge>
                   ))}
                 </div>
+              </section>
+            )}
+
+            {p.latitude && p.longitude && (
+              <section className="mt-10">
+                <h2 className="font-display text-xl font-semibold mb-3 flex items-center gap-2">
+                  <MapPin className="size-5 text-primary" /> Location
+                </h2>
+                <PropertyMap
+                  lat={Number(p.latitude)}
+                  lng={Number(p.longitude)}
+                  title={p.title}
+                  height={360}
+                />
+                {p.address && (
+                  <p className="text-xs text-muted-foreground mt-2">{p.address}</p>
+                )}
               </section>
             )}
 
