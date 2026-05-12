@@ -158,10 +158,10 @@ function ContentAdmin() {
 
   return (
     <div className="grid lg:grid-cols-2 gap-4">
-      <HeroEditor value={data.hero} onSave={(v) => save.mutate({ key: "hero", value: v })} />
-      <ContactEditor value={data.contact} onSave={(v) => save.mutate({ key: "contact", value: v })} />
-      <JsonEditor title="Stats" value={data.stats} onSave={(v) => save.mutate({ key: "stats", value: v })} />
-      <JsonEditor title="Payment methods" value={data.payments} onSave={(v) => save.mutate({ key: "payments", value: v })} />
+      <HeroEditor value={data.hero} onSave={(v: any) => save.mutate({ key: "hero", value: v })} />
+      <ContactEditor value={data.contact} onSave={(v: any) => save.mutate({ key: "contact", value: v })} />
+      <JsonEditor title="Stats" value={data.stats} onSave={(v: any) => save.mutate({ key: "stats", value: v })} />
+      <JsonEditor title="Payment methods" value={data.payments} onSave={(v: any) => save.mutate({ key: "payments", value: v })} />
     </div>
   );
 }
