@@ -95,8 +95,33 @@ function Index() {
               New · AI roommate matching is live
             </span>
             <h1 className="font-display font-bold tracking-tight text-5xl sm:text-6xl lg:text-7xl leading-[0.95]">
-              Rentals in Zimbabwe, <span className="text-gradient italic">verified.</span>
+              {"Rentals in Zimbabwe,".split(" ").map((w, i) => (
+                <span
+                  key={i}
+                  className="inline-block opacity-0 animate-[hero-word_0.9s_cubic-bezier(0.22,1,0.36,1)_forwards] mr-[0.25em]"
+                  style={{ animationDelay: `${i * 140}ms` }}
+                >
+                  {w}
+                </span>
+              ))}{" "}
+              <span
+                className="inline-block text-gradient italic opacity-0 animate-[verified-slide_1.1s_cubic-bezier(0.22,1,0.36,1)_forwards]"
+                style={{ animationDelay: "640ms" }}
+              >
+                verified.
+              </span>
             </h1>
+            <style>{`
+              @keyframes hero-word {
+                0% { opacity: 0; transform: translate3d(0, 28px, 0) skewY(4deg); filter: blur(6px); }
+                100% { opacity: 1; transform: translate3d(0, 0, 0) skewY(0); filter: blur(0); }
+              }
+              @keyframes verified-slide {
+                0% { opacity: 0; transform: translate3d(-60px, 0, 0); filter: blur(8px); letter-spacing: -0.04em; }
+                60% { opacity: 1; filter: blur(0); }
+                100% { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); letter-spacing: normal; }
+              }
+            `}</style>
             <p className="text-lg text-muted-foreground max-w-xl">
               The premium ecosystem connecting tenants, landlords, hostels and universities — with secure mobile-money payments and AI-powered search.
             </p>
