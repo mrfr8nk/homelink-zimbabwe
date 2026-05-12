@@ -21,7 +21,7 @@ export function Navbar() {
     <header className="fixed top-0 inset-x-0 z-50 px-4 pt-4">
       <nav className="max-w-7xl mx-auto glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <img src={logo} alt="Zim HomeLink" className="h-8 sm:h-9 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,160,255,0.35)]" />
+          <img src={logo} alt="Zim HomeLink" className="h-12 sm:h-14 md:h-16 w-auto object-contain drop-shadow-[0_0_18px_rgba(0,160,255,0.45)] transition-transform duration-300 group-hover:scale-105" />
         </Link>
         <div className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
           <Link to="/search" className="hover:text-foreground transition">
