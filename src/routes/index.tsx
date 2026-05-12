@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import {
@@ -105,9 +105,9 @@ function Index() {
               <Field icon={Building2} label="Type" value="Apartment" />
               <div className="hidden md:block w-px bg-border/60 my-3" />
               <Field icon={Sparkles} label="Vibe" value="Solar + Borehole" />
-              <button className="md:w-auto w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition glow">
+              <Link to="/search" className="md:w-auto w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-primary text-primary-foreground font-semibold hover:opacity-90 transition glow">
                 <Search className="size-4" /> Search
-              </button>
+              </Link>
             </div>
 
             {/* Trust strip */}
@@ -235,8 +235,8 @@ function Index() {
               Manage payments, verify tenant IDs, track yield and respond to enquiries — all from one premium dashboard.
             </p>
             <div className="flex flex-wrap gap-3">
-              <button className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold glow">List your first property</button>
-              <button className="px-6 py-3 rounded-full glass font-semibold">Watch demo</button>
+              <Link to="/auth" search={{ mode: "signup", redirect: "/dashboard/landlord" }} className="px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold glow">List your first property</Link>
+              <Link to="/search" className="px-6 py-3 rounded-full glass font-semibold">Browse listings</Link>
             </div>
           </div>
           <div className="relative">
@@ -383,8 +383,8 @@ function Index() {
             <h2 className="font-display text-4xl md:text-6xl font-bold leading-tight">Find your next home <br /><span className="text-gradient">on HomeLink.</span></h2>
             <p className="text-muted-foreground mt-4 max-w-xl mx-auto">Join thousands of Zimbabweans renting safer, faster and smarter.</p>
             <div className="mt-8 flex flex-wrap gap-3 justify-center">
-              <button className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold glow">Browse rentals</button>
-              <button className="px-7 py-3.5 rounded-full glass font-semibold">List your property</button>
+              <Link to="/search" className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-semibold glow">Browse rentals</Link>
+              <Link to="/auth" search={{ mode: "signup", redirect: "/dashboard" }} className="px-7 py-3.5 rounded-full glass font-semibold">List your property</Link>
             </div>
           </div>
         </div>
