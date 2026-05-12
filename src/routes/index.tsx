@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { Reveal } from "@/components/site/Reveal";
+import { SlideIn } from "@/components/site/SlideIn";
+import { TrustedBy } from "@/components/site/TrustedBy";
 import {
   Search, MapPin, ShieldCheck, Sparkles, Star, Sun, Droplets, Wifi,
   ArrowRight, Camera, MessagesSquare, CreditCard, ChevronDown, Building2,
