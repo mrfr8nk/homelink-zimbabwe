@@ -20,6 +20,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { formatUSD, publicImageUrl } from "@/lib/property-utils";
+import { PropertyMap } from "@/components/property/PropertyMap";
 import {
   MapPin,
   BedDouble,
