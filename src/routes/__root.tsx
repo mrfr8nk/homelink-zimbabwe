@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/useAuth";
+import { MotionFx } from "@/components/site/MotionFx";
 
 import appCss from "../styles.css?url";
 
@@ -97,6 +98,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Outlet />
+        <MotionFx />
         <Toaster position="top-right" richColors />
       </AuthProvider>
     </QueryClientProvider>
