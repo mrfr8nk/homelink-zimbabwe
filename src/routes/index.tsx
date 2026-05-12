@@ -227,7 +227,7 @@ function Index() {
           <div className="grid md:grid-cols-3 gap-5">
             {CITIES.map((c, i) => (
               <SlideIn key={c.name} from="left" delay={i * 160} duration={1200}>
-                <a href="#" className="group relative aspect-[4/5] rounded-3xl overflow-hidden glass block">
+                <Link to="/search" className="group relative aspect-[4/5] rounded-3xl overflow-hidden glass block">
                   <img src={c.img} alt={c.name} loading="lazy" width={1024} height={1024} className="absolute inset-0 size-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-[1200ms]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -237,7 +237,7 @@ function Index() {
                   <div className="absolute top-4 right-4 size-10 rounded-full glass grid place-items-center group-hover:bg-primary group-hover:text-primary-foreground transition">
                     <ArrowRight className="size-4" />
                   </div>
-                </a>
+                </Link>
               </SlideIn>
             ))}
           </div>
