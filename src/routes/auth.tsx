@@ -59,6 +59,12 @@ function AuthPage() {
     });
     setLoading(false);
     if (error) return toast.error(error.message);
+    // Fire-and-forget welcome email via Resend
+    fetch("/api/email/welcome", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ to: email, name: fullName }),
+    }).catch(() => {});
     toast.success("Account created — check your email to verify.");
   };
 
