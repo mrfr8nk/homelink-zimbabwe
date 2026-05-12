@@ -16,7 +16,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PropertyIdRouteImport } from './routes/property.$id'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardTenantRouteImport } from './routes/_authenticated/dashboard.tenant'
 import { Route as AuthenticatedDashboardLandlordRouteImport } from './routes/_authenticated/dashboard.landlord'
 import { Route as AuthenticatedDashboardPropertiesNewRouteImport } from './routes/_authenticated/dashboard.properties.new'
@@ -56,46 +56,47 @@ const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
   path: '/messages',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
+const AuthenticatedDashboardIndexRoute =
+  AuthenticatedDashboardIndexRouteImport.update({
+    id: '/dashboard/',
+    path: '/dashboard/',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedDashboardTenantRoute =
   AuthenticatedDashboardTenantRouteImport.update({
-    id: '/tenant',
-    path: '/tenant',
-    getParentRoute: () => AuthenticatedDashboardRoute,
+    id: '/dashboard/tenant',
+    path: '/dashboard/tenant',
+    getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedDashboardLandlordRoute =
   AuthenticatedDashboardLandlordRouteImport.update({
-    id: '/landlord',
-    path: '/landlord',
-    getParentRoute: () => AuthenticatedDashboardRoute,
+    id: '/dashboard/landlord',
+    path: '/dashboard/landlord',
+    getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedDashboardPropertiesNewRoute =
   AuthenticatedDashboardPropertiesNewRouteImport.update({
-    id: '/properties/new',
-    path: '/properties/new',
-    getParentRoute: () => AuthenticatedDashboardRoute,
+    id: '/dashboard/properties/new',
+    path: '/dashboard/properties/new',
+    getParentRoute: () => AuthenticatedRoute,
   } as any)
 const AuthenticatedDashboardPropertiesIdEditRoute =
   AuthenticatedDashboardPropertiesIdEditRouteImport.update({
-    id: '/properties/$id/edit',
-    path: '/properties/$id/edit',
-    getParentRoute: () => AuthenticatedDashboardRoute,
+    id: '/dashboard/properties/$id/edit',
+    path: '/dashboard/properties/$id/edit',
+    getParentRoute: () => AuthenticatedRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/search': typeof SearchRoute
-  '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/messages': typeof AuthenticatedMessagesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/property/$id': typeof PropertyIdRoute
   '/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
+  '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/properties/new': typeof AuthenticatedDashboardPropertiesNewRoute
   '/dashboard/properties/$id/edit': typeof AuthenticatedDashboardPropertiesIdEditRoute
 }
@@ -103,12 +104,12 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/search': typeof SearchRoute
-  '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/messages': typeof AuthenticatedMessagesRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/property/$id': typeof PropertyIdRoute
   '/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
+  '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/properties/new': typeof AuthenticatedDashboardPropertiesNewRoute
   '/dashboard/properties/$id/edit': typeof AuthenticatedDashboardPropertiesIdEditRoute
 }
@@ -118,12 +119,12 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth': typeof AuthRoute
   '/search': typeof SearchRoute
-  '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/property/$id': typeof PropertyIdRoute
   '/_authenticated/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/_authenticated/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
+  '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/properties/new': typeof AuthenticatedDashboardPropertiesNewRoute
   '/_authenticated/dashboard/properties/$id/edit': typeof AuthenticatedDashboardPropertiesIdEditRoute
 }
@@ -133,12 +134,12 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/search'
-    | '/dashboard'
     | '/messages'
     | '/profile'
     | '/property/$id'
     | '/dashboard/landlord'
     | '/dashboard/tenant'
+    | '/dashboard/'
     | '/dashboard/properties/new'
     | '/dashboard/properties/$id/edit'
   fileRoutesByTo: FileRoutesByTo
@@ -146,12 +147,12 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/search'
-    | '/dashboard'
     | '/messages'
     | '/profile'
     | '/property/$id'
     | '/dashboard/landlord'
     | '/dashboard/tenant'
+    | '/dashboard'
     | '/dashboard/properties/new'
     | '/dashboard/properties/$id/edit'
   id:
@@ -160,12 +161,12 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/search'
-    | '/_authenticated/dashboard'
     | '/_authenticated/messages'
     | '/_authenticated/profile'
     | '/property/$id'
     | '/_authenticated/dashboard/landlord'
     | '/_authenticated/dashboard/tenant'
+    | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/properties/new'
     | '/_authenticated/dashboard/properties/$id/edit'
   fileRoutesById: FileRoutesById
@@ -229,76 +230,64 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMessagesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
+    '/_authenticated/dashboard/': {
+      id: '/_authenticated/dashboard/'
       path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dashboard/tenant': {
       id: '/_authenticated/dashboard/tenant'
-      path: '/tenant'
+      path: '/dashboard/tenant'
       fullPath: '/dashboard/tenant'
       preLoaderRoute: typeof AuthenticatedDashboardTenantRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dashboard/landlord': {
       id: '/_authenticated/dashboard/landlord'
-      path: '/landlord'
+      path: '/dashboard/landlord'
       fullPath: '/dashboard/landlord'
       preLoaderRoute: typeof AuthenticatedDashboardLandlordRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dashboard/properties/new': {
       id: '/_authenticated/dashboard/properties/new'
-      path: '/properties/new'
+      path: '/dashboard/properties/new'
       fullPath: '/dashboard/properties/new'
       preLoaderRoute: typeof AuthenticatedDashboardPropertiesNewRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/dashboard/properties/$id/edit': {
       id: '/_authenticated/dashboard/properties/$id/edit'
-      path: '/properties/$id/edit'
+      path: '/dashboard/properties/$id/edit'
       fullPath: '/dashboard/properties/$id/edit'
       preLoaderRoute: typeof AuthenticatedDashboardPropertiesIdEditRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
+      parentRoute: typeof AuthenticatedRoute
     }
   }
 }
 
-interface AuthenticatedDashboardRouteChildren {
+interface AuthenticatedRouteChildren {
+  AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedDashboardLandlordRoute: typeof AuthenticatedDashboardLandlordRoute
   AuthenticatedDashboardTenantRoute: typeof AuthenticatedDashboardTenantRoute
+  AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
   AuthenticatedDashboardPropertiesNewRoute: typeof AuthenticatedDashboardPropertiesNewRoute
   AuthenticatedDashboardPropertiesIdEditRoute: typeof AuthenticatedDashboardPropertiesIdEditRoute
 }
 
-const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
-  {
-    AuthenticatedDashboardLandlordRoute: AuthenticatedDashboardLandlordRoute,
-    AuthenticatedDashboardTenantRoute: AuthenticatedDashboardTenantRoute,
-    AuthenticatedDashboardPropertiesNewRoute:
-      AuthenticatedDashboardPropertiesNewRoute,
-    AuthenticatedDashboardPropertiesIdEditRoute:
-      AuthenticatedDashboardPropertiesIdEditRoute,
-  }
-
-const AuthenticatedDashboardRouteWithChildren =
-  AuthenticatedDashboardRoute._addFileChildren(
-    AuthenticatedDashboardRouteChildren,
-  )
-
-interface AuthenticatedRouteChildren {
-  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
-  AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
-  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
-}
-
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
   AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedDashboardLandlordRoute: AuthenticatedDashboardLandlordRoute,
+  AuthenticatedDashboardTenantRoute: AuthenticatedDashboardTenantRoute,
+  AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
+  AuthenticatedDashboardPropertiesNewRoute:
+    AuthenticatedDashboardPropertiesNewRoute,
+  AuthenticatedDashboardPropertiesIdEditRoute:
+    AuthenticatedDashboardPropertiesIdEditRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
