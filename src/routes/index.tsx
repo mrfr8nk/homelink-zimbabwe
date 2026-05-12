@@ -206,11 +206,14 @@ function Index() {
             title="Hand-picked verified homes"
             sub="Premium properties across Harare, Bulawayo, Mutare & Vic Falls — with the essentials covered."
             cta="View all listings"
+            ctaTo="/search"
           />
           <div className="grid md:grid-cols-3 gap-6">
             {LISTINGS.map((l, i) => (
               <SlideIn key={l.title} from={i % 2 === 0 ? "left" : "right"} delay={i * 140} duration={1100}>
-                <ListingCard {...l} />
+                <Link to="/search" className="block">
+                  <ListingCard {...l} />
+                </Link>
               </SlideIn>
             ))}
           </div>
@@ -224,7 +227,7 @@ function Index() {
           <div className="grid md:grid-cols-3 gap-5">
             {CITIES.map((c, i) => (
               <SlideIn key={c.name} from="left" delay={i * 160} duration={1200}>
-                <a href="#" className="group relative aspect-[4/5] rounded-3xl overflow-hidden glass block">
+                <Link to="/search" className="group relative aspect-[4/5] rounded-3xl overflow-hidden glass block">
                   <img src={c.img} alt={c.name} loading="lazy" width={1024} height={1024} className="absolute inset-0 size-full object-cover opacity-80 group-hover:scale-110 transition-transform duration-[1200ms]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -234,7 +237,7 @@ function Index() {
                   <div className="absolute top-4 right-4 size-10 rounded-full glass grid place-items-center group-hover:bg-primary group-hover:text-primary-foreground transition">
                     <ArrowRight className="size-4" />
                   </div>
-                </a>
+                </Link>
               </SlideIn>
             ))}
           </div>
@@ -378,8 +381,8 @@ function Index() {
             </h2>
             <p className="text-muted-foreground max-w-md">Save favourites, get instant push alerts when verified listings drop in your suburb, and pay rent without leaving the app.</p>
             <div className="flex gap-3">
-              <button className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">App Store</button>
-              <button className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">Google Play</button>
+              <Link to="/mobile-app" className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">App Store</Link>
+              <Link to="/mobile-app" className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">Google Play</Link>
             </div>
           </div>
           <div className="relative h-80 lg:h-96">
@@ -445,7 +448,7 @@ function Field({ icon: Icon, label, value }: { icon: any; label: string; value: 
   );
 }
 
-function SectionHeader({ eyebrow, title, sub, cta }: { eyebrow: string; title: string; sub?: string; cta?: string }) {
+function SectionHeader({ eyebrow, title, sub, cta, ctaTo }: { eyebrow: string; title: string; sub?: string; cta?: string; ctaTo?: string }) {
   return (
     <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
       <div className="max-w-2xl space-y-3">
@@ -453,7 +456,11 @@ function SectionHeader({ eyebrow, title, sub, cta }: { eyebrow: string; title: s
         <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">{title}</h2>
         {sub && <p className="text-muted-foreground">{sub}</p>}
       </div>
-      {cta && <button className="text-sm font-semibold text-foreground hover:text-accent transition inline-flex items-center gap-2">{cta} <ArrowRight className="size-4" /></button>}
+      {cta && (
+        <Link to={(ctaTo ?? "/search") as any} className="text-sm font-semibold text-foreground hover:text-accent transition inline-flex items-center gap-2">
+          {cta} <ArrowRight className="size-4" />
+        </Link>
+      )}
     </div>
   );
 }
