@@ -170,6 +170,9 @@ function Index() {
         </div>
       </section>
 
+      {/* TRUSTED BY */}
+      <TrustedBy />
+
       {/* FEATURED LISTINGS */}
       <section id="listings" className="px-6 py-28">
         <div className="max-w-7xl mx-auto">
