@@ -1,4 +1,35 @@
+import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo.png";
+
+const COLUMNS: { title: string; items: { label: string; to: string }[] }[] = [
+  {
+    title: "Platform",
+    items: [
+      { label: "Browse rentals", to: "/search" },
+      { label: "Student hostels", to: "/hostels" },
+      { label: "Verified badges", to: "/verified" },
+      { label: "Mobile app", to: "/mobile-app" },
+    ],
+  },
+  {
+    title: "Company",
+    items: [
+      { label: "About", to: "/about" },
+      { label: "Careers", to: "/careers" },
+      { label: "Press", to: "/press" },
+      { label: "Partners", to: "/partners" },
+    ],
+  },
+  {
+    title: "Legal",
+    items: [
+      { label: "Terms", to: "/terms" },
+      { label: "Privacy", to: "/privacy" },
+      { label: "Security", to: "/security" },
+      { label: "Contact", to: "/contact" },
+    ],
+  },
+];
 
 export function Footer() {
   return (
@@ -10,16 +41,16 @@ export function Footer() {
             Zimbabwe's verified rental ecosystem. Built for tenants, landlords, hostels and universities — secured by mobile money.
           </p>
         </div>
-        {[
-          { title: "Platform", items: ["Browse rentals", "Student hostels", "Verified badges", "Mobile app"] },
-          { title: "Company", items: ["About", "Careers", "Press", "Partners"] },
-          { title: "Legal", items: ["Terms", "Privacy", "Security", "Contact"] },
-        ].map((col) => (
+        {COLUMNS.map((col) => (
           <div key={col.title}>
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-5">{col.title}</h4>
             <ul className="space-y-3 text-sm">
               {col.items.map((i) => (
-                <li key={i}><a href="#" className="hover:text-foreground text-muted-foreground transition">{i}</a></li>
+                <li key={i.label}>
+                  <Link to={i.to as any} className="hover:text-foreground text-muted-foreground transition">
+                    {i.label}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
