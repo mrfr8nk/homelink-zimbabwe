@@ -4,7 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import {
   Search, MapPin, ShieldCheck, Sparkles, Star, Sun, Droplets, Wifi,
   ArrowRight, Camera, MessagesSquare, CreditCard, ChevronDown, Building2,
-  Users, BadgeCheck, Bot, Phone,
+  BadgeCheck, Bot, Phone,
 } from "lucide-react";
 import heroProperty from "@/assets/hero-property.jpg";
 import propA from "@/assets/prop-1.jpg";
