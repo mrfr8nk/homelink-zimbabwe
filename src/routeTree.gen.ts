@@ -19,6 +19,7 @@ import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as ApiEmailWelcomeRouteImport } from './routes/api/email/welcome'
+import { Route as ApiAuthSignupRouteImport } from './routes/api/auth/signup'
 import { Route as AuthenticatedDashboardTenantRouteImport } from './routes/_authenticated/dashboard.tenant'
 import { Route as AuthenticatedDashboardLandlordRouteImport } from './routes/_authenticated/dashboard.landlord'
 import { Route as AuthenticatedDashboardPropertiesNewRouteImport } from './routes/_authenticated/dashboard.properties.new'
@@ -74,6 +75,11 @@ const ApiEmailWelcomeRoute = ApiEmailWelcomeRouteImport.update({
   path: '/api/email/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSignupRoute = ApiAuthSignupRouteImport.update({
+  id: '/api/auth/signup',
+  path: '/api/auth/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardTenantRoute =
   AuthenticatedDashboardTenantRouteImport.update({
     id: '/dashboard/tenant',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/property/$id': typeof PropertyIdRoute
   '/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
+  '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/email/welcome': typeof ApiEmailWelcomeRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/properties/new': typeof AuthenticatedDashboardPropertiesNewRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/property/$id': typeof PropertyIdRoute
   '/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
+  '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/email/welcome': typeof ApiEmailWelcomeRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
   '/dashboard/properties/new': typeof AuthenticatedDashboardPropertiesNewRoute
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/property/$id': typeof PropertyIdRoute
   '/_authenticated/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/_authenticated/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
+  '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/email/welcome': typeof ApiEmailWelcomeRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
   '/_authenticated/dashboard/properties/new': typeof AuthenticatedDashboardPropertiesNewRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/property/$id'
     | '/dashboard/landlord'
     | '/dashboard/tenant'
+    | '/api/auth/signup'
     | '/api/email/welcome'
     | '/dashboard/'
     | '/dashboard/properties/new'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/property/$id'
     | '/dashboard/landlord'
     | '/dashboard/tenant'
+    | '/api/auth/signup'
     | '/api/email/welcome'
     | '/dashboard'
     | '/dashboard/properties/new'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/property/$id'
     | '/_authenticated/dashboard/landlord'
     | '/_authenticated/dashboard/tenant'
+    | '/api/auth/signup'
     | '/api/email/welcome'
     | '/_authenticated/dashboard/'
     | '/_authenticated/dashboard/properties/new'
@@ -201,6 +213,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   SearchRoute: typeof SearchRoute
   PropertyIdRoute: typeof PropertyIdRoute
+  ApiAuthSignupRoute: typeof ApiAuthSignupRoute
   ApiEmailWelcomeRoute: typeof ApiEmailWelcomeRoute
 }
 
@@ -276,6 +289,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiEmailWelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/signup': {
+      id: '/api/auth/signup'
+      path: '/api/auth/signup'
+      fullPath: '/api/auth/signup'
+      preLoaderRoute: typeof ApiAuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard/tenant': {
       id: '/_authenticated/dashboard/tenant'
       path: '/dashboard/tenant'
@@ -341,6 +361,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   SearchRoute: SearchRoute,
   PropertyIdRoute: PropertyIdRoute,
+  ApiAuthSignupRoute: ApiAuthSignupRoute,
   ApiEmailWelcomeRoute: ApiEmailWelcomeRoute,
 }
 export const routeTree = rootRouteImport
