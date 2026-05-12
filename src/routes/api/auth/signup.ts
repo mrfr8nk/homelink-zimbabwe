@@ -76,17 +76,19 @@ export const Route = createFileRoute("/api/auth/signup")({
           }).eq("id", created.user.id);
 
           // 3. Generate verification link
-          const redirectTo = body.redirect_to || "https://id-preview--70b5e345-b7f3-4395-ad05-595b4f83e80a.lovable.app/dashboard";
+          const origin = (body.redirect_to && new URL(body.redirect_to).origin) ||
+            new URL(request.url).origin;
+          const next = "/dashboard";
           const { data: linkData, error: linkErr } = await admin.auth.admin.generateLink({
             type: "signup",
             email,
             password,
-            options: { redirectTo },
+            options: { redirectTo: `${origin}/auth/verify` },
           });
-          if (linkErr || !linkData?.properties?.action_link) {
+          if (linkErr || !linkData?.properties?.hashed_token) {
             return Response.json({ error: linkErr?.message || "Could not create verification link" }, { status: 500 });
           }
-          const verifyUrl = linkData.properties.action_link;
+          const verifyUrl = `${origin}/auth/verify?token_hash=${linkData.properties.hashed_token}&type=signup&next=${encodeURIComponent(next)}`;
 
           // 4. Send styled verification email via Resend gateway
           const html = renderEmail({ name: fullName.split(" ")[0] || "there", verifyUrl });
