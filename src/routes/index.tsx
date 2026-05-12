@@ -206,11 +206,14 @@ function Index() {
             title="Hand-picked verified homes"
             sub="Premium properties across Harare, Bulawayo, Mutare & Vic Falls — with the essentials covered."
             cta="View all listings"
+            ctaTo="/search"
           />
           <div className="grid md:grid-cols-3 gap-6">
             {LISTINGS.map((l, i) => (
               <SlideIn key={l.title} from={i % 2 === 0 ? "left" : "right"} delay={i * 140} duration={1100}>
-                <ListingCard {...l} />
+                <Link to="/search" className="block">
+                  <ListingCard {...l} />
+                </Link>
               </SlideIn>
             ))}
           </div>
