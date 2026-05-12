@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as VerifiedRouteImport } from './routes/verified'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as SecurityRouteImport } from './routes/security'
@@ -25,7 +26,6 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PropertyIdRouteImport } from './routes/property.$id'
-import { Route as AuthVerifyRouteImport } from './routes/auth.verify'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -37,6 +37,11 @@ import { Route as AuthenticatedDashboardLandlordRouteImport } from './routes/_au
 import { Route as AuthenticatedDashboardPropertiesNewRouteImport } from './routes/_authenticated/dashboard.properties.new'
 import { Route as AuthenticatedDashboardPropertiesIdEditRouteImport } from './routes/_authenticated/dashboard.properties.$id.edit'
 
+const VerifyEmailRoute = VerifyEmailRouteImport.update({
+  id: '/verify-email',
+  path: '/verify-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerifiedRoute = VerifiedRouteImport.update({
   id: '/verified',
   path: '/verified',
@@ -116,11 +121,6 @@ const PropertyIdRoute = PropertyIdRouteImport.update({
   path: '/property/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthVerifyRoute = AuthVerifyRouteImport.update({
-  id: '/verify',
-  path: '/verify',
-  getParentRoute: () => AuthRoute,
-} as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -180,7 +180,7 @@ const AuthenticatedDashboardPropertiesIdEditRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/auth': typeof AuthRouteWithChildren
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/hostels': typeof HostelsRoute
@@ -192,10 +192,10 @@ export interface FileRoutesByFullPath {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/verified': typeof VerifiedRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/auth/verify': typeof AuthVerifyRoute
   '/property/$id': typeof PropertyIdRoute
   '/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
@@ -208,7 +208,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/auth': typeof AuthRouteWithChildren
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/hostels': typeof HostelsRoute
@@ -220,10 +220,10 @@ export interface FileRoutesByTo {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/verified': typeof VerifiedRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/messages': typeof AuthenticatedMessagesRoute
   '/profile': typeof AuthenticatedProfileRoute
-  '/auth/verify': typeof AuthVerifyRoute
   '/property/$id': typeof PropertyIdRoute
   '/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
@@ -238,7 +238,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/about': typeof AboutRoute
-  '/auth': typeof AuthRouteWithChildren
+  '/auth': typeof AuthRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
   '/hostels': typeof HostelsRoute
@@ -250,10 +250,10 @@ export interface FileRoutesById {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/verified': typeof VerifiedRoute
+  '/verify-email': typeof VerifyEmailRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/messages': typeof AuthenticatedMessagesRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
-  '/auth/verify': typeof AuthVerifyRoute
   '/property/$id': typeof PropertyIdRoute
   '/_authenticated/dashboard/landlord': typeof AuthenticatedDashboardLandlordRoute
   '/_authenticated/dashboard/tenant': typeof AuthenticatedDashboardTenantRoute
@@ -280,10 +280,10 @@ export interface FileRouteTypes {
     | '/security'
     | '/terms'
     | '/verified'
+    | '/verify-email'
     | '/admin'
     | '/messages'
     | '/profile'
-    | '/auth/verify'
     | '/property/$id'
     | '/dashboard/landlord'
     | '/dashboard/tenant'
@@ -308,10 +308,10 @@ export interface FileRouteTypes {
     | '/security'
     | '/terms'
     | '/verified'
+    | '/verify-email'
     | '/admin'
     | '/messages'
     | '/profile'
-    | '/auth/verify'
     | '/property/$id'
     | '/dashboard/landlord'
     | '/dashboard/tenant'
@@ -337,10 +337,10 @@ export interface FileRouteTypes {
     | '/security'
     | '/terms'
     | '/verified'
+    | '/verify-email'
     | '/_authenticated/admin'
     | '/_authenticated/messages'
     | '/_authenticated/profile'
-    | '/auth/verify'
     | '/property/$id'
     | '/_authenticated/dashboard/landlord'
     | '/_authenticated/dashboard/tenant'
@@ -355,7 +355,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AboutRoute: typeof AboutRoute
-  AuthRoute: typeof AuthRouteWithChildren
+  AuthRoute: typeof AuthRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
   HostelsRoute: typeof HostelsRoute
@@ -367,6 +367,7 @@ export interface RootRouteChildren {
   SecurityRoute: typeof SecurityRoute
   TermsRoute: typeof TermsRoute
   VerifiedRoute: typeof VerifiedRoute
+  VerifyEmailRoute: typeof VerifyEmailRoute
   PropertyIdRoute: typeof PropertyIdRoute
   ApiAuthSignupRoute: typeof ApiAuthSignupRoute
   ApiEmailWelcomeRoute: typeof ApiEmailWelcomeRoute
@@ -374,6 +375,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/verify-email': {
+      id: '/verify-email'
+      path: '/verify-email'
+      fullPath: '/verify-email'
+      preLoaderRoute: typeof VerifyEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verified': {
       id: '/verified'
       path: '/verified'
@@ -486,13 +494,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropertyIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth/verify': {
-      id: '/auth/verify'
-      path: '/verify'
-      fullPath: '/auth/verify'
-      preLoaderRoute: typeof AuthVerifyRouteImport
-      parentRoute: typeof AuthRoute
-    }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
       path: '/profile'
@@ -594,21 +595,11 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
   AuthenticatedRouteChildren,
 )
 
-interface AuthRouteChildren {
-  AuthVerifyRoute: typeof AuthVerifyRoute
-}
-
-const AuthRouteChildren: AuthRouteChildren = {
-  AuthVerifyRoute: AuthVerifyRoute,
-}
-
-const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AboutRoute: AboutRoute,
-  AuthRoute: AuthRouteWithChildren,
+  AuthRoute: AuthRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
   HostelsRoute: HostelsRoute,
@@ -620,6 +611,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecurityRoute: SecurityRoute,
   TermsRoute: TermsRoute,
   VerifiedRoute: VerifiedRoute,
+  VerifyEmailRoute: VerifyEmailRoute,
   PropertyIdRoute: PropertyIdRoute,
   ApiAuthSignupRoute: ApiAuthSignupRoute,
   ApiEmailWelcomeRoute: ApiEmailWelcomeRoute,

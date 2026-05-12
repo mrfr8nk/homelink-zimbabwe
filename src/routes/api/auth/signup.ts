@@ -83,12 +83,12 @@ export const Route = createFileRoute("/api/auth/signup")({
             type: "signup",
             email,
             password,
-            options: { redirectTo: `${origin}/auth/verify` },
+            options: { redirectTo: `${origin}/verify-email` },
           });
           if (linkErr || !linkData?.properties?.hashed_token) {
             return Response.json({ error: linkErr?.message || "Could not create verification link" }, { status: 500 });
           }
-          const verifyUrl = `${origin}/auth/verify?token_hash=${linkData.properties.hashed_token}&type=signup&next=${encodeURIComponent(next)}`;
+          const verifyUrl = `${origin}/verify-email?token_hash=${linkData.properties.hashed_token}&type=signup&next=${encodeURIComponent(next)}`;
 
           // 4. Send styled verification email via Resend gateway
           const html = renderEmail({ name: fullName.split(" ")[0] || "there", verifyUrl });

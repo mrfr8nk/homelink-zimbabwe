@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";
 
-export const Route = createFileRoute("/auth/verify")({
+export const Route = createFileRoute("/verify-email")({
   validateSearch: (s: Record<string, unknown>) => ({
     token_hash: (s.token_hash as string) || "",
     type: (s.type as string) || "signup",
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/auth/verify")({
 });
 
 function VerifyPage() {
-  const { token_hash, type, next } = useSearch({ from: "/auth/verify" });
+  const { token_hash, type, next } = useSearch({ from: "/verify-email" });
   const navigate = useNavigate();
   const [status, setStatus] = useState<"loading" | "ok" | "error">("loading");
   const [msg, setMsg] = useState("");
