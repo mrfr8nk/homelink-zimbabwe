@@ -381,8 +381,8 @@ function Index() {
             </h2>
             <p className="text-muted-foreground max-w-md">Save favourites, get instant push alerts when verified listings drop in your suburb, and pay rent without leaving the app.</p>
             <div className="flex gap-3">
-              <button className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">App Store</button>
-              <button className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">Google Play</button>
+              <Link to="/mobile-app" className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">App Store</Link>
+              <Link to="/mobile-app" className="px-5 py-3 rounded-2xl glass-strong font-semibold text-sm">Google Play</Link>
             </div>
           </div>
           <div className="relative h-80 lg:h-96">
